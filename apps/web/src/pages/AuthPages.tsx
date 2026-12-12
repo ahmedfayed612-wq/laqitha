@@ -10,6 +10,7 @@ const allowedDomains = ((import.meta.env.VITE_ALLOWED_EMAIL_DOMAINS as string | 
   .map((d) => d.trim().toLowerCase())
   .filter(Boolean);
 const domainHint = allowedDomains.length ? `لازم يكون بريدك الجامعي (\u2068@${allowedDomains[0]}\u2069)` : "استخدم بريدك الجامعي";
+const requireEmailVerification = import.meta.env.VITE_REQUIRE_EMAIL_VERIFICATION !== "false";
 const emailPlaceholder = allowedDomains.length ? `@${allowedDomains[0]}` : "";
 
 function AuthShell({ title, subtitle, children, footer }: { title: string; subtitle: string; children: ReactNode; footer?: ReactNode }) {
@@ -121,6 +122,7 @@ export function SignIn() {
 // ---------------------------------------------------------------- sign up
 export function SignUp() {
   const navigate = useNavigate();
+  const { refresh } = useSession();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -139,6 +141,13 @@ export function SignUp() {
     const { error } = await authClient.signUp.email({ name: name.trim(), email: email.trim(), password });
     setBusy(false);
     if (error) return setError(authErrorMessage(error));
+    if (!requireEmailVerification) {
+      // No email code step: sign in straight away.
+      const signIn = await authClient.signIn.email({ email: email.trim(), password });
+      if (signIn.error) return setError(authErrorMessage(signIn.error));
+      await refresh();
+      return navigate("/", { replace: true });
+    }
     navigate(`/auth/verify?email=${encodeURIComponent(email.trim())}`);
   };
 

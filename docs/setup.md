@@ -5,8 +5,10 @@ Everything below already exists in the Neon project **laqitha** (`long-surf-7884
 To recreate it in another project:
 
 1. Create a Neon project in an AWS region.
-2. Enable **Neon Auth**. In Auth settings: Email & password on, **require email verification**,
-   verification method **code (OTP)**. Add your production web origin to **trusted domains**
+2. Enable **Neon Auth**. In Auth settings: Email & password on. Email verification is currently
+   **off** (`REQUIRE_EMAIL_VERIFICATION=false`, `VITE_REQUIRE_EMAIL_VERIFICATION=false`) because the
+   shared Neon sender doesn't reach university inboxes. After setting up custom SMTP, turn on
+   "require email verification" (method: code) in Neon and set both flags to `true`. Add your production web origin to **trusted domains**
    (localhost is allowed by default).
 3. Create a **private** Object Storage bucket `listing-images`, and a storage credential with read + write.
 4. Create a Postgres role `laqitha_app` (no extra privileges).

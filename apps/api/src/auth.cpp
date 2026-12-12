@@ -161,7 +161,7 @@ Task<User> requireUser(HttpRequestPtr req) {
     User u;
     u.id = userId;
     u.email = r["email"].as<std::string>();
-    if (!r["verified"].as<bool>())
+    if (config().requireEmailVerification && !r["verified"].as<bool>())
         throw ApiError(drogon::k403Forbidden, "لازم تأكد بريدك الجامعي الأول قبل ما تستخدم لقيتها");
     if (!emailDomainAllowed(u.email, config().allowedDomains))
         throw ApiError(drogon::k403Forbidden, "لقيتها متاحة لطلاب الجامعة بس. سجّل ببريدك الجامعي");

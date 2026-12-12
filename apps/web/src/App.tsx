@@ -39,7 +39,7 @@ function SessionProvider({ children }: { children: ReactNode }) {
     const { data } = await authClient.getSession();
     const user = data?.user;
     if (!user) return setSession({ status: "signed-out" });
-    if (!user.emailVerified) return setSession({ status: "unverified", email: user.email });
+    if (!user.emailVerified && import.meta.env.VITE_REQUIRE_EMAIL_VERIFICATION !== "false") return setSession({ status: "unverified", email: user.email });
     try {
       // The C++ API is the real gatekeeper: it checks the token, the university domain and suspension.
       const me = await api.get<Me>("/me");

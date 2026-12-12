@@ -23,6 +23,7 @@ struct Config {
     std::string authIssuer;    // origin of authUrl, used as JWT iss/aud
     std::string jwksUrl;
     std::vector<std::string> allowedDomains;
+    bool requireEmailVerification = true;  // REQUIRE_EMAIL_VERIFICATION=false turns it off
     std::string storageEndpoint, storageHost, storageRegion, storageBucket;
     std::string storageAccessKey, storageSecretKey;
     std::vector<std::string> corsOrigins;

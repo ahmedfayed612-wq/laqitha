@@ -57,6 +57,7 @@ void loadConfig() {
     c.storageBucket = env("NEON_STORAGE_BUCKET");
     c.storageAccessKey = env("NEON_STORAGE_ACCESS_KEY");
     c.storageSecretKey = env("NEON_STORAGE_SECRET_KEY");
+    c.requireEmailVerification = env("REQUIRE_EMAIL_VERIFICATION") != "false";
     c.corsOrigins = splitList(env("CORS_ALLOWED_ORIGINS"));
     c.port = std::stoi(env("PORT", false, "8080"));
     c.production = env("ENVIRONMENT", false, "development") == "production";
