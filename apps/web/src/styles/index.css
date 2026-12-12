@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/* لقيتها design tokens — taken from the official logo (navy wordmark, light-blue circle). */
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --color-navy-900: #13243f;
+  --color-navy-800: #1b3157;
+  --color-navy-700: #24406f;
+  --color-navy-600: #2f548f;
+  --color-sky-100: #eaf5fc;
+  --color-sky-200: #d3ebf8;
+  --color-sky-300: #a9daf3;
+  --color-sky-500: #4aa3d8;
+  --color-paper: #f5f9fc;
+  --color-ink: #1d2a3a;
+  --color-muted: #5f6f82;
+  --color-line: #dde7f0;
+  --radius-card: 14px;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  line-height: 1.7;
+  min-height: 100dvh;
+}
+
+/* Keep emails, numbers and URLs readable inside Arabic text. */
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-sky-500);
+  outline-offset: 2px;
+}
+
+/* Reusable component classes (Tailwind v4 custom utilities so they can be composed). */
+@utility card {
+  @apply rounded-[var(--radius-card)] border border-line bg-white;
+}
+@utility input {
+  @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-base text-ink placeholder:text-muted/70 transition focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200 disabled:bg-sky-100;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-semibold transition disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply btn bg-navy-800 text-white hover:bg-navy-700;
+}
+@utility btn-secondary {
+  @apply btn border border-line bg-white text-navy-800 hover:bg-sky-100;
+}
+@utility btn-danger {
+  @apply btn border border-red-200 bg-white text-red-700 hover:bg-red-50;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-navy-800;
+}
