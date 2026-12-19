@@ -1,0 +1,10 @@
+# Only the C++ API is needed to build the root Dockerfile.
+**/.env
+**/.env.*
+**/node_modules
+**/build
+**/dist
+.git
+apps/web
+database
+docs
