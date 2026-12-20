@@ -16,6 +16,12 @@ The whole interface is Arabic (RTL) with a friendly Egyptian tone.
 - Running locally, admin setup and deployment (Vercel + Render): [docs/setup.md](docs/setup.md)
 - Rules for contributors and coding agents: [AGENTS.md](AGENTS.md)
 
+## Screenshots
+Taken from the running app with demo accounts and demo items, in [docs/screenshots](docs/screenshots):
+sign in and sign up (01–02), home (03), browse and search (04–05), publish form (06), my listings (07),
+incoming claims (08), notifications (09), item pages (10–11), claim form (12), my claims (13),
+and the mobile layout (14–15).
+
 ## API (all under `/api/v1`, JSON `{success, message, data}`)
 `GET /health` · `GET|PATCH /me` · `GET /meta` ·
 `GET|POST /listings` · `GET|PATCH|DELETE /listings/{id}` · `POST /listings/{id}/upload-url` ·
